@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","3308","Verify 404 when fetching non-existent user","API Automation Suite","Thu Dec 10 09:16:23 UTC 2026","passed","Thu Dec 10 09:16:26 UTC 2026","com.api.tests.UserApiTest","User API Tests","com.api.tests.UserApiTest","testGetNonExistentUser"
+"","4179","Create a new user and verify response payload","API Automation Suite","Thu Dec 10 09:16:23 UTC 2026","passed","Thu Dec 10 09:16:27 UTC 2026","com.api.tests.UserApiTest","User API Tests","com.api.tests.UserApiTest","testCreateUser"
+"","7587","Update an existing user via PUT","API Automation Suite","Thu Dec 10 09:16:23 UTC 2026","failed","Thu Dec 10 09:16:30 UTC 2026","com.api.tests.UserApiTest","User API Tests","com.api.tests.UserApiTest","testUpdateUser"
