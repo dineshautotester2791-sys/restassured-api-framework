@@ -47,26 +47,30 @@ jobs:
             -Dauth.token=${AUTH_TOKEN}
 
       - name: Get Allure history from gh-pages
-        uses: actions/checkout@v4
-        if: always()
-        continue-on-error: true
-        with:
-          ref: gh-pages
-          path: gh-pages
+    uses: actions/checkout@v4
+    if: always()
+    continue-on-error: true
+    with:
+      ref: gh-pages
+      path: gh-pages
 
-      - name: Generate Allure Report with History
-        uses: simple-elf/allure-report-action@v1.7
-        if: always()
-        id: allure-report
-        with:
-          allure_results: target/allure-results
-          allure_history: allure-history
-          keep_reports: 20
+  - name: Prepare Allure history directory
+    if: always()
+    run: mkdir -p allure-history && cp -r gh-pages/* allure-history/ 2>/dev/null || true
 
-      - name: Deploy Allure Report to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        if: always()
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: allure-history
+  - name: Generate Allure Report with History
+    uses: simple-elf/allure-report-action@v1.7
+    if: always()
+    id: allure-report
+    with:
+      allure_results: allure-results
+      allure_history: allure-history
+      keep_reports: 20
+
+  - name: Deploy Allure Report to GitHub Pages
+    uses: peaceiris/actions-gh-pages@v4
+    if: always()
+    with:
+      github_token: ${{ secrets.GITHUB_TOKEN }}
+      publish_branch: gh-pages
+      publish_dir: allure-history
